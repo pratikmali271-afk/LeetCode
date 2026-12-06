@@ -1,36 +1,12 @@
-
 import java.util.Arrays;
 
 class Solution {
-    int[] dp;
-    boolean[][] isPal;
-
-    public int Solve(int i, String s) {
-        if (i == s.length()) return 0;
-
-        if (dp[i] != -1) return dp[i];
-
-        int mini = Integer.MAX_VALUE;
-
-        for (int j = i; j < s.length(); j++) {
-            if (isPal[i][j]) {
-                int cost = 1 + Solve(j + 1, s);
-                mini = Math.min(mini, cost);
-            }
-        }
-
-        return dp[i] = mini;
-    }
-
     public int minCut(String s) {
         int n = s.length();
 
-        dp = new int[n];
-        Arrays.fill(dp, -1);
+        boolean[][] isPal = new boolean[n][n];
 
-        isPal = new boolean[n][n];
-
-        // Precompute palindrome substrings
+        // 1. Precompute palindrome substrings
         for (int i = n - 1; i >= 0; i--) {
             for (int j = i; j < n; j++) {
                 if (s.charAt(i) == s.charAt(j)) {
@@ -40,6 +16,21 @@ class Solution {
                 }
             }
         }
-        return Solve(0, s) - 1;
+
+        // 2. Tabulation
+        int[] dp = new int[n + 1];
+        dp[n] = 0;
+
+        for (int i = n - 1; i >= 0; i--) {
+            int mini = Integer.MAX_VALUE;
+            for (int j = i; j < n; j++) {
+                if (isPal[i][j]) {
+                    int cost = 1 + dp[j + 1];
+                    mini = Math.min(mini, cost);
+                }
+            }
+            dp[i] = mini;
+        }
+        return dp[0] - 1;
     }
 }
