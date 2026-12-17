@@ -8,7 +8,7 @@ class Solution {
             hash[s.charAt(r) - 'A']++;
             maxfreq = Math.max(maxfreq, hash[s.charAt(r) - 'A']);
             changes = (r - l + 1) - maxfreq;
-            while(changes > k){
+            if(changes > k){
                 hash[s.charAt(l) - 'A']--;
                 l++;
                 changes = (r - l + 1) - maxfreq;
